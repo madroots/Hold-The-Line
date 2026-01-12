@@ -1,0 +1,47 @@
+# Archives and compressed files
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+
+# Qwen related files
+*.qwen
+.qwen/
+**/.qwen/**
+QWEN.md
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Database files (if they're meant to be local only)
+*.db-shm
+*.db-wal
+
+# Local configuration files
+config.local.php
+.env
+.env.local
+
+# Backup files
+*~
+*.bak
+*.tmp
+
+# Ignore the SQLite database file if it contains user-specific data
+activities.db
+
+# Temporary files
+tmp/
+temp/
