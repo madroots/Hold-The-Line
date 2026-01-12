@@ -1,0 +1,40 @@
+success:Great job staying strong today!
+success:You're making real progress!
+success:Another day of success!
+success:Keep up the amazing work!
+success:You're stronger than your habits!
+success:Every day counts - great job!
+success:Small steps lead to big changes!
+success:You're doing better than yesterday!
+success:Your determination is inspiring!
+success:Success builds on success!
+success:You're proving your strength today!
+success:Another victory over old patterns!
+success:You're building a better future!
+success:Your commitment is paying off!
+success:Stronger every single day!
+success:You're breaking free from old patterns!
+success:Progress, not perfection - you're doing great!
+success:Today you chose growth over habit!
+success:Your discipline is impressive!
+success:You're becoming who you want to be!
+failure:Tomorrow is a new opportunity!
+failure:One slip doesn't define your journey!
+failure:You're still making progress!
+failure:Don't be too hard on yourself!
+failure:This is part of the process!
+failure:You're learning and growing!
+failure:Stay committed to your goal!
+failure:Every setback is a setup for a comeback!
+failure:You're still stronger than your habits!
+failure:This too shall pass!
+failure:Your commitment matters more than one day!
+failure:Keep moving forward!
+failure:You're doing better than you think!
+failure:This is just one day, not your whole journey!
+failure:You're still on the right path!
+failure:Resilience is built through challenges!
+failure:You're more than your setbacks!
+failure:Keep your eyes on your goal!
+failure:You're still winning the bigger battle!
+failure:One day doesn't erase all your progress!
