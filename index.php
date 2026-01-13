@@ -493,6 +493,8 @@ function getUsersExcept($exclude_user_id) {
     <!-- FullCalendar CSS and JS -->
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" />
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- Mobile-First Styling -->
@@ -508,13 +510,14 @@ function getUsersExcept($exclude_user_id) {
             background-color: #121212;
             color: #e0e0e0;
             min-height: 100vh;
-            padding: 15px;
+            padding: 0;
+            margin: 0;
         }
 
         .container {
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 15px;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
         }
 
         .login-container {
@@ -525,8 +528,400 @@ function getUsersExcept($exclude_user_id) {
             box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
         }
 
+        /* New Login Page Styles */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .backdrop-blur-8 {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .backdrop-blur-12 {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .pin-dot {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-input-container {
+            background: linear-gradient(180deg, rgba(37, 123, 244, 0.05) 0%, rgba(37, 123, 244, 0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
         .dashboard-container {
             width: 100%;
+        }
+
+        /* Global Styles for New UI Design */
+        .login-page {
+            background: #0a0a0c;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+
+        .close-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .streak-badge {
+            background: rgba(37, 123, 244, 0.1);
+            border: 1px solid rgba(37, 123, 244, 0.2);
+            border-radius: 24px;
+            padding: 4px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .streak-badge span:first-child {
+            font-size: 14px;
+            color: #257BF4;
+        }
+
+        .streak-badge span:last-child {
+            font-size: 12px;
+            font-weight: bold;
+            color: #257BF4;
+            letter-spacing: 0.08em;
+        }
+
+        .spacer {
+            width: 40px;
+            height: 40px;
+        }
+
+        .login-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            margin-top: -40px;
+        }
+
+        .app-logo {
+            margin-bottom: 16px;
+            padding: 12px;
+            border-radius: 20px;
+            background: rgba(37, 123, 244, 0.2);
+            border: 1px solid rgba(37, 123, 244, 0.3);
+            box-shadow: 0 0 20px rgba(37, 123, 244, 0.3);
+        }
+
+        .app-logo span {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 40px;
+            color: #257BF4;
+            display: block;
+        }
+
+        .welcome-title {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .welcome-subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 1.4;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .pin-display {
+            background: linear-gradient(180deg, rgba(37, 123, 244, 0.05) 0%, rgba(37, 123, 244, 0) 100%);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 24px;
+        }
+
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .filled-dot {
+            background: #257BF4;
+            box-shadow: 0 0 8px rgba(37, 123, 244, 0.6);
+        }
+
+        .empty-dot {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .keypad-form {
+            width: 100%;
+        }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            padding: 0 12px;
+            margin-bottom: 24px;
+        }
+
+        .login-page {
+            background: radial-gradient(circle at top right, #111a2d 0%, #0a0a0c 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .login-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0 24px;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0; /* Allow flex child to shrink below its content height */
+        }
+
+        /* Add decorative background elements */
+        .login-page::before {
+            content: "";
+            position: absolute;
+            -z-index: -10;
+            bottom: -10%;
+            left: -20%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(37, 123, 244, 0.1);
+            filter: blur(120px);
+        }
+
+        .login-page::after {
+            content: "";
+            position: absolute;
+            -z-index: -10;
+            top: 20%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(37, 123, 244, 0.05);
+            filter: blur(100px);
+        }
+
+        .keypad-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            height: 70px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        .keypad-btn:hover {
+            background: rgba(37, 123, 244, 0.3);
+        }
+
+        .keypad-btn:active {
+            transform: scale(0.95);
+            background: #257BF4;
+        }
+
+        .keypad-number {
+            font-size: 22px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .keypad-letter {
+            font-size: 9px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 500;
+        }
+
+        .face-btn {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .face-btn span {
+            font-size: 32px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .backspace-btn {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .backspace-btn span {
+            font-size: 32px;
+        }
+
+        .login-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .login-btn {
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 14px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #257BF4, #1a6bc4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 123, 244, 0.3);
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #1a6bc4, #0f5bc4);
+            box-shadow: 0 6px 16px rgba(37, 123, 244, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .forgot-pin-btn {
+            color: rgba(255,255,255,0.19);
+            font-size: 12px;
+            font-weight: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-pin-btn:hover {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .home-indicator {
+            height: 6px;
+            width: 128px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 100px;
+            align-self: center;
+            margin: 16px 0 8px;
+        }
+
+        /* Glassmorphism utility class */
+        .glass-button {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-input-container {
+            background: linear-gradient(180deg, rgba(37, 123, 244, 0.05) 0%, rgba(37, 123, 244, 0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
 
         h1 {
@@ -822,16 +1217,123 @@ function getUsersExcept($exclude_user_id) {
 <body>
     <div class="container">
         <?php if (!isset($_GET['view'])): ?>
-            <h1>Hold the Line!</h1>
-
             <?php if (!isset($_SESSION['user_id'])): ?>
-                <div class="login-container" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 80vh;">
-                    <p style="margin-bottom: 20px; align-self: center;">Enter PIN:</p>
-                    <form method="POST" style="width: 100%; max-width: 300px;">
-                        <input type="tel" name="pin" pattern="[0-9]*" inputmode="numeric" required style="margin-bottom: 20px;" autofocus>
-                        <button type="submit" class="main-action-btn">Login</button>
-                    </form>
+                <div class="login-container login-page">
+                    <div class="login-content">
+                        <!-- App Logo/Icon -->
+                        <div class="app-logo">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <!-- App Title -->
+                        <h2 class="welcome-title">Hold the Line!</h2>
+                        <p class="welcome-subtitle">Enter your secure PIN to track your progress</p>
+
+                        <!-- PIN Input Display (Glassmorphism Effect) -->
+                        <div class="pin-display">
+                            <!-- Empty dots -->
+                            <div class="pin-dot empty-dot"></div>
+                            <div class="pin-dot empty-dot"></div>
+                            <div class="pin-dot empty-dot"></div>
+                            <div class="pin-dot empty-dot"></div>
+                        </div>
+
+                        <!-- Numeric Keypad Grid -->
+                        <form method="POST" class="keypad-form">
+                            <div class="keypad-grid">
+                                <!-- Numbers 1-9 -->
+                                <button type="button" class="keypad-btn" onclick="appendDigit('1')">
+                                    <span class="keypad-number">1</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('2')">
+                                    <span class="keypad-number">2</span>
+                                    <span class="keypad-letter">ABC</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('3')">
+                                    <span class="keypad-number">3</span>
+                                    <span class="keypad-letter">DEF</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('4')">
+                                    <span class="keypad-number">4</span>
+                                    <span class="keypad-letter">GHI</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('5')">
+                                    <span class="keypad-number">5</span>
+                                    <span class="keypad-letter">JKL</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('6')">
+                                    <span class="keypad-number">6</span>
+                                    <span class="keypad-letter">MNO</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('7')">
+                                    <span class="keypad-number">7</span>
+                                    <span class="keypad-letter">PQRS</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('8')">
+                                    <span class="keypad-number">8</span>
+                                    <span class="keypad-letter">TUV</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('9')">
+                                    <span class="keypad-number">9</span>
+                                    <span class="keypad-letter">WXYZ</span>
+                                </button>
+                                <!-- Bottom Row -->
+                                <button type="button" class="keypad-btn face-btn">
+                                    <span class="material-symbols-outlined">face</span>
+                                </button>
+                                <button type="button" class="keypad-btn" onclick="appendDigit('0')">
+                                    <span class="keypad-number">0</span>
+                                </button>
+                                <button type="button" class="keypad-btn backspace-btn" onclick="backspace()">
+                                    <span class="material-symbols-outlined">backspace</span>
+                                </button>
+                            </div>
+
+                            <!-- Hidden input for PIN -->
+                            <input type="hidden" name="pin" id="pinInput" required>
+
+                            <!-- Bottom Actions -->
+                            <div class="login-actions">
+                                <button type="button" class="forgot-pin-btn">Forgot PIN?</button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- iOS Home Indicator -->
+                    <div class="home-indicator"></div>
                 </div>
+
+                <script>
+                    let currentPin = '';
+
+                    function appendDigit(digit) {
+                        if (currentPin.length < 4) {
+                            currentPin += digit;
+                            updatePinDisplay();
+
+                            if (currentPin.length === 4) {
+                                document.getElementById('pinInput').value = currentPin;
+                                document.querySelector('form').submit();
+                            }
+                        }
+                    }
+
+                    function backspace() {
+                        if (currentPin.length > 0) {
+                            currentPin = currentPin.slice(0, -1);
+                            updatePinDisplay();
+                        }
+                    }
+
+                    function updatePinDisplay() {
+                        const dots = document.querySelectorAll('.pin-dot');
+                        for (let i = 0; i < dots.length; i++) {
+                            if (i < currentPin.length) {
+                                dots[i].className = 'pin-dot filled-dot';
+                            } else {
+                                dots[i].className = 'pin-dot empty-dot';
+                            }
+                        }
+                    }
+                </script>
             <?php else:
                 $current_user_id = $_SESSION['user_id'];
                 $current_username = $_SESSION['username'];

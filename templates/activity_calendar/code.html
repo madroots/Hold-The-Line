@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Activity Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#257bf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-header {
+            background: rgba(16, 23, 34, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-nav {
+            background: rgba(16, 23, 34, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<header class="sticky top-0 z-50 glass-header pb-2">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-white flex size-10 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center font-display">Activity Calendar</h2>
+<div class="flex size-10 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</div>
+</div>
+<div class="flex items-center px-4 py-3 gap-1 overflow-x-auto no-scrollbar">
+<div class="flex flex-col items-center min-w-[64px] gap-1">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-primary bg-[#282f39] rounded-full flex items-center justify-center size-14 border-2 p-0.5" data-alt="Profile picture of the current user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVM2oJPaFeIGBTaMJDdMSEZLQGhuj7J2mP3HKyI2ZhmkRANLXRTkqzvsdMHz9bfKfimg6QntjtGp3S5S56FB5vfk9EbSq0YVI1wUjZ3xsZyyopJYzKqqt4EzCPKexRhg6oN_8ZfUoL41EWdTgsD23Kji6gu7OOUm9a8wzATES6hnIedmCAiG-cgw7qMa4unoDK-Y3kCB9MZqG4oVaUFTkiWgR_vhH9ODGDqg0UyKwzALbyH6wEIK9jcrjKRBw-MBXlfGPOCfAXAgQ");'>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary size-5 rounded-full flex items-center justify-center border-2 border-background-dark">
+<span class="material-symbols-outlined text-[12px] text-white">check</span>
+</div>
+</div>
+<span class="text-xs font-bold text-white">Me</span>
+</div>
+<div class="flex flex-col items-center min-w-[64px] gap-1 opacity-60">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-transparent bg-[#282f39] rounded-full flex items-center justify-center size-12 border-2" data-alt="Avatar of Sarah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5s-Lflg90nibH0ZvZfIKOg0f9WI2H3_8y3wWKPn_3yjRsDZk59Uo9Ba2M-_Xvph7WGC7esEOWIQvu62qpXI7xjh_qw-Lk81wVtG_4D-tSNmfAuYTZ81rJNXLhLlql-Nabyap0gm8EkApa3wv8EFHQ6nktBAx1pIVLhEnycdcyWUXWcWRyZNn8LRk0ebQrtfxvRrGFhn6ZTQcfZ6gDH3bTu3jJ2LgmXoyc_y2hMZvO8hU0SSe3da7dWaXqQvVO7JQZoJVDMOfk47w");'>
+</div>
+<span class="text-[10px] font-medium text-white">Sarah</span>
+</div>
+<div class="flex flex-col items-center min-w-[64px] gap-1 opacity-60">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-transparent bg-[#282f39] rounded-full flex items-center justify-center size-12 border-2" data-alt="Avatar of Marcus" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC6bOQplHd8246nYljExYlzGKznF29V2xTNpwx6j37C_capvQEkWUQKdO__ZnbsRiVcptnBLzzjnkDlJ0iV1DlI8UmH5466sOtFMDSqw79AayhhxCT_FJfbO67V76Mm0coF0-60hw-69_zuJxIQDwS6KEDgYN4fV7uXAqXO6y3JTyW3biCuoNq7SuAbEQUssntXxFW565zjV3YiRcfMCgpKaCjY3lDwHmxuRbsbv7dvTBXFf-UzwQclRoSlRCMQp9oO2rn_mYq5Sm4");'>
+</div>
+<span class="text-[10px] font-medium text-white">Marcus</span>
+</div>
+<div class="flex flex-col items-center min-w-[64px] gap-1 opacity-60">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-transparent bg-[#282f39] rounded-full flex items-center justify-center size-12 border-2" data-alt="Avatar of Elena" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuywIlbVa7ldx2X3200hdsX6PWw63zAPwl34J0vNSG_sKNcLrgYyBo2mFnDCvzIyklnkcQS5bNTJGcpayPr87pzVfTpmk9Oi-O33rw5Mb1_vLM4tmzj1-Fu_JTCJxp1dfLCrlnjiWJdNIojlDrP1gTlzoeagJmgMmti_EWMc7Z3IIY9e216UeNnRguv6pzaaqZckwUDbl-qiWnOmBm11sIrglYKzjOm7vSUyqFH-82BHwa1LBX_cBQacTMgrQClJoUixa6VEezbFY");'>
+</div>
+<span class="text-[10px] font-medium text-white">Elena</span>
+</div>
+<div class="flex flex-col items-center min-w-[64px] gap-1">
+<div class="border-2 border-dashed border-slate-700 aspect-square rounded-full flex items-center justify-center size-12 text-slate-500">
+<span class="material-symbols-outlined">add</span>
+</div>
+<span class="text-[10px] font-medium text-slate-500">Add</span>
+</div>
+</div>
+</header>
+<main class="p-4 space-y-4 pb-28">
+<div class="bg-slate-900/40 rounded-xl border border-white/5 p-4">
+<div class="flex items-center p-1 justify-between mb-2">
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-white">chevron_left</span>
+</button>
+<p class="text-white text-base font-bold leading-tight font-display">January 2024</p>
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-white">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 text-center">
+<p class="text-slate-500 text-[11px] font-bold py-2 uppercase tracking-widest">S</p>
+<p class="text-slate-500 text-[11px] font-bold py-2 uppercase tracking-widest">M</p>
+<p class="text-slate-500 text-[11px] font-bold py-2 uppercase tracking-widest">T</p>
+<p class="text-slate-500 text-[11px] font-bold py-2 uppercase tracking-widest">W</p>
+<p class="text-slate-500 text-[11px] font-bold py-2 uppercase tracking-widest">T</p>
+<p class="text-slate-500 text-[11px] font-bold py-2 uppercase tracking-widest">F</p>
+<p class="text-slate-500 text-[11px] font-bold py-2 uppercase tracking-widest">S</p>
+<div class="h-14 flex flex-col items-center justify-center text-slate-700 text-sm">31</div>
+<div class="h-14 flex flex-col items-center justify-center relative">
+<span class="text-white text-sm font-medium">1</span>
+<div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div>
+</div>
+<div class="h-14 flex flex-col items-center justify-center relative">
+<span class="text-white text-sm font-medium">2</span>
+<div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div>
+</div>
+<div class="h-14 flex flex-col items-center justify-center relative">
+<span class="text-white text-sm font-medium">3</span>
+<div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div>
+</div>
+<div class="h-14 flex flex-col items-center justify-center relative">
+<span class="text-white text-sm font-medium">4</span>
+<div class="size-1.5 rounded-full bg-orange-400 mt-1"></div>
+</div>
+<div class="h-14 flex flex-col items-center justify-center relative">
+<span class="text-white text-sm font-medium">5</span>
+<div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div>
+</div>
+<div class="h-14 flex flex-col items-center justify-center relative">
+<span class="text-white text-sm font-medium border border-primary/40 size-8 rounded-full flex items-center justify-center">6</span>
+<div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div>
+</div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">7</span><div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">8</span><div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">9</span><div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">10</span><div class="size-1.5 rounded-full bg-orange-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">11</span><div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">12</span><div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">13</span><div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">14</span><div class="size-1.5 rounded-full bg-emerald-400 mt-1"></div></div>
+<div class="h-14 flex flex-col items-center justify-center relative bg-primary/20 rounded-lg">
+<span class="text-white text-sm font-bold">15</span>
+<div class="size-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">16</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">17</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">18</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">19</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">20</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">21</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">22</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">23</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">24</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">25</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">26</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">27</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">28</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">29</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">30</span></div>
+<div class="h-14 flex flex-col items-center justify-center relative"><span class="text-white text-sm font-medium">31</span></div>
+</div>
+</div>
+<div class="bg-slate-900/40 rounded-xl border border-white/5 p-4">
+<h3 class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-4">Activity Legend</h3>
+<div class="grid grid-cols-3 gap-3">
+<div class="flex items-center gap-3 bg-white/5 p-3 rounded-lg border border-white/5">
+<div class="size-3 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.4)]"></div>
+<div class="flex flex-col">
+<span class="text-white text-xs font-bold">Success</span>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-white/5 p-3 rounded-lg border border-white/5">
+<div class="size-3 rounded-full bg-orange-400 shadow-[0_0_8px_rgba(251,146,60,0.4)]"></div>
+<div class="flex flex-col">
+<span class="text-white text-xs font-bold">Missed</span>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-white/5 p-3 rounded-lg border border-white/5">
+<div class="size-3 rounded-full bg-slate-600"></div>
+<div class="flex flex-col">
+<span class="text-white text-xs font-bold">Planned</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1 rounded-xl p-5 bg-slate-900/60 border border-white/5">
+<p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Current Streak</p>
+<div class="flex items-end gap-2">
+<p class="text-white tracking-tight text-2xl font-bold font-display leading-none">12</p>
+<p class="text-emerald-400 text-sm font-medium pb-0.5">Days</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 bg-slate-900/60 border border-white/5">
+<p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Best Streak</p>
+<div class="flex items-end gap-2">
+<p class="text-white tracking-tight text-2xl font-bold font-display leading-none">45</p>
+<p class="text-primary text-sm font-medium pb-0.5">Days</p>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 glass-nav px-6 py-3 flex justify-between items-center safe-area-bottom z-50">
+<button class="flex flex-col items-center gap-1.5 text-slate-500 w-16">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 text-slate-500 w-16">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-[10px] font-medium">Social</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 text-primary w-16">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1">history</span>
+<span class="text-[10px] font-bold">History</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 text-slate-500 w-16">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</nav>
+<div class="fixed bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/20 rounded-full z-[60]"></div>
+
+</body></html>

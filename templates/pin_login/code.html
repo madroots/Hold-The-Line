@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PIN Login - Habit Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#257bf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0a0a0c",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-button {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-input-container {
+            background: linear-gradient(180deg, rgba(37, 123, 244, 0.05) 0%, rgba(37, 123, 244, 0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .pin-dot {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body {
+            background: radial-gradient(circle at top right, #111a2d 0%, #0a0a0c 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white min-h-screen flex flex-col items-center overflow-hidden">
+<div class="relative flex h-screen w-full max-w-[430px] flex-col overflow-hidden shadow-2xl">
+<!-- Header Section -->
+<div class="flex items-center p-6 justify-between w-full">
+<div class="text-white/40 flex size-10 items-center justify-center rounded-full hover:bg-white/10 cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</div>
+<div class="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-primary">local_fire_department</span>
+<span class="text-xs font-bold text-primary tracking-wide">42 DAY STREAK</span>
+</div>
+<div class="size-10"></div>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center px-6 -mt-10">
+<!-- App Logo/Icon -->
+<div class="mb-8 p-4 rounded-3xl bg-primary/20 border border-primary/30 shadow-[0_0_30px_rgba(37,123,244,0.3)]">
+<span class="material-symbols-outlined text-[48px] text-primary">check_circle</span>
+</div>
+<!-- Welcome Text -->
+<h2 class="text-white text-3xl font-bold leading-tight tracking-tight text-center mb-2">Welcome Back</h2>
+<p class="text-white/60 text-base font-normal leading-normal text-center mb-10">Enter your secure PIN to track your progress</p>
+<!-- PIN Input Display (Glassmorphism Effect) -->
+<div class="glass-input-container flex justify-center gap-5 p-8 rounded-3xl border border-white/5 mb-12">
+<!-- Active dot -->
+<div class="pin-dot size-4 rounded-full bg-primary shadow-[0_0_12px_rgba(37,123,244,0.8)]"></div>
+<!-- Filled dots -->
+<div class="pin-dot size-4 rounded-full bg-primary/80"></div>
+<div class="pin-dot size-4 rounded-full bg-primary/80"></div>
+<!-- Empty dots -->
+<div class="pin-dot size-4 rounded-full bg-white/10 border border-white/20"></div>
+<div class="pin-dot size-4 rounded-full bg-white/10 border border-white/20"></div>
+<div class="pin-dot size-4 rounded-full bg-white/10 border border-white/20"></div>
+</div>
+<!-- Numeric Keypad Grid -->
+<div class="grid grid-cols-3 gap-4 w-full px-4 mb-8">
+<!-- Numbers 1-9 -->
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">1</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">2</span>
+<span class="text-[10px] text-white/40 font-medium">ABC</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">3</span>
+<span class="text-[10px] text-white/40 font-medium">DEF</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">4</span>
+<span class="text-[10px] text-white/40 font-medium">GHI</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">5</span>
+<span class="text-[10px] text-white/40 font-medium">JKL</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">6</span>
+<span class="text-[10px] text-white/40 font-medium">MNO</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">7</span>
+<span class="text-[10px] text-white/40 font-medium">PQRS</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">8</span>
+<span class="text-[10px] text-white/40 font-medium">TUV</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex flex-col items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">9</span>
+<span class="text-[10px] text-white/40 font-medium">WXYZ</span>
+</button>
+<!-- Bottom Row -->
+<button class="h-20 flex items-center justify-center active:scale-90 transition-all">
+<span class="material-symbols-outlined text-white/80 text-3xl">face</span>
+</button>
+<button class="glass-button h-20 rounded-xl flex items-center justify-center active:bg-primary active:scale-95 transition-all">
+<span class="text-2xl font-semibold">0</span>
+</button>
+<button class="h-20 flex items-center justify-center active:scale-90 transition-all text-white/80">
+<span class="material-symbols-outlined text-3xl">backspace</span>
+</button>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col items-center gap-4 mb-6">
+<button class="text-primary font-semibold text-sm hover:text-primary/80 transition-colors uppercase tracking-widest">
+                    Forgot PIN?
+                </button>
+<button class="text-white/30 text-xs font-medium hover:text-white/50 transition-colors">
+                    Switch Account
+                </button>
+</div>
+</div>
+<!-- iOS Home Indicator -->
+<div class="h-1.5 w-32 bg-white/20 rounded-full self-center mb-2 mt-4"></div>
+<!-- Subtle Background Decorative Element -->
+<div class="absolute -z-10 bottom-[-10%] left-[-20%] size-[400px] rounded-full bg-primary/10 blur-[120px]"></div>
+<div class="absolute -z-10 top-[20%] right-[-30%] size-[300px] rounded-full bg-primary/5 blur-[100px]"></div>
+</div>
+</body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Main Dashboard - Habit Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#257bf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101722",
+                        "success": "#4ade80",
+                        "fail": "#fb923c",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(40, 47, 57, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glossy-gradient {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white min-h-screen">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-[430px] mx-auto bg-background-light dark:bg-background-dark">
+<!-- TopAppBar -->
+<div class="flex items-center p-6 pb-2 justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 shrink-0 overflow-hidden rounded-full border-2 border-primary/30">
+<div class="bg-center bg-no-repeat aspect-square bg-cover w-full h-full" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDX0Qk6-szx6yzjJ-3OILSSmW20V8CSxSFHP-bJcqRJurTLyRBv9AzVWXGO2lywdoK8Zz081P7jNsj5ALK5k5ZA3j2qwx_gN54bYvkFKXxpuordZWaQv4aAq1DG8LhJ4PuaHK9V6azXGiHfZzfVpkJ8PWMxTF4FBABZvpIHLiCK-vvH0WcmoNxQYknQJRwDMV6dIVfrenM3jLagqfAMDM3iPPzSIsmRdO1-RPhaR4bbsbUm47LAFJb00RluwX6yzEJjnuuoukhBaXU");'>
+</div>
+</div>
+<div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">Welcome back, Alex!</h2>
+<p class="text-xs text-[#9ca8ba]">3 days to your next badge</p>
+</div>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="relative flex size-10 cursor-pointer items-center justify-center rounded-xl bg-[#282f39] text-white hover:bg-[#3b4554] transition-colors">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-primary"></span>
+</button>
+</div>
+</div>
+<!-- Headline / Progress Ring Section -->
+<div class="px-6 pt-6 flex flex-col items-center">
+<div class="relative flex items-center justify-center size-44 mb-4">
+<!-- SVG Progress Ring -->
+<svg class="size-full transform -rotate-90">
+<circle class="text-[#282f39]" cx="88" cy="88" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary rounded-full" cx="88" cy="88" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.6" stroke-dashoffset="75.4" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="text-4xl font-extrabold text-white">85%</span>
+<span class="text-[10px] uppercase tracking-widest text-[#9ca8ba] font-bold">Goal Reach</span>
+</div>
+</div>
+<h3 class="text-white tracking-tight text-xl font-bold leading-tight text-center pb-6">
+                Consistency is the playground <br/>of excellence.
+            </h3>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-4 px-6 pb-6">
+<div class="flex flex-col gap-1 rounded-xl p-5 glass-card relative overflow-hidden group">
+<div class="absolute inset-0 glossy-gradient opacity-50"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<span class="text-[#4ade80] text-xs font-bold">+2%</span>
+</div>
+<p class="text-[#9ca8ba] text-xs font-medium uppercase tracking-wider">Current Streak</p>
+<p class="text-white text-xl font-bold leading-tight">12 Days</p>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 glass-card relative overflow-hidden">
+<div class="absolute inset-0 glossy-gradient opacity-50"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span class="text-[#9ca8ba] text-xs font-bold">-</span>
+</div>
+<p class="text-[#9ca8ba] text-xs font-medium uppercase tracking-wider">Total Success</p>
+<p class="text-white text-xl font-bold leading-tight">142 Days</p>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 glass-card relative overflow-hidden">
+<div class="absolute inset-0 glossy-gradient opacity-50"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary">trophy</span>
+<span class="text-[#4ade80] text-xs font-bold">+5%</span>
+</div>
+<p class="text-[#9ca8ba] text-xs font-medium uppercase tracking-wider">Longest Streak</p>
+<p class="text-white text-xl font-bold leading-tight">24 Days</p>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 glass-card relative overflow-hidden">
+<div class="absolute inset-0 glossy-gradient opacity-50"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary">military_tech</span>
+<span class="text-[#4ade80] text-xs font-bold">+10%</span>
+</div>
+<p class="text-[#9ca8ba] text-xs font-medium uppercase tracking-wider">Next Badge</p>
+<p class="text-white text-xl font-bold leading-tight">Gold</p>
+</div>
+</div>
+<!-- ProgressBar (Gold Badge) -->
+<div class="flex flex-col gap-3 px-6 pb-8">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-white text-sm font-semibold leading-normal">Gold Badge Progress</p>
+<p class="text-[#9ca8ba] text-xs font-normal leading-normal">85% Complete</p>
+</div>
+<div class="rounded-full bg-[#282f39] h-2 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-auto px-6 pb-10 space-y-4">
+<p class="text-center text-[#9ca8ba] text-sm font-medium mb-2">Did you hit your goal today?</p>
+<div class="flex flex-col gap-3">
+<button class="flex items-center justify-center gap-3 overflow-hidden rounded-xl h-16 px-5 bg-success text-background-dark text-lg font-bold transition-transform active:scale-95 shadow-lg shadow-success/20">
+<span class="material-symbols-outlined font-bold">check_circle</span>
+<span class="truncate">I MADE IT TODAY</span>
+</button>
+<button class="flex items-center justify-center gap-3 overflow-hidden rounded-xl h-14 px-5 bg-fail text-background-dark text-base font-bold transition-transform active:scale-95 shadow-lg shadow-fail/20">
+<span class="material-symbols-outlined font-bold">cancel</span>
+<span class="truncate">I FAILED TODAY</span>
+</button>
+</div>
+<!-- Motivational Banner -->
+<div class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white/5 border border-white/5 mt-4">
+<span class="material-symbols-outlined text-primary text-sm">group</span>
+<p class="text-[11px] text-[#9ca8ba] font-medium italic">5 friends also completed their habit today!</p>
+</div>
+</div>
+<!-- Bottom Navigation (iOS Style) -->
+<div class="flex justify-around items-center border-t border-white/5 bg-[#111418] pb-8 pt-4">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9ca8ba]">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Social</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9ca8ba]">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-bold">History</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9ca8ba]">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</div>
+</div>
+</body></html>
